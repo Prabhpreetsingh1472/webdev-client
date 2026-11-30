@@ -14,6 +14,7 @@ const LINKS = [
   { href: "/", id: "wd-kambaz-link", label: "Kambaz", match: () => false },
   { href: "https://kambaz.dev/book/ch3", id: "wd-book-ch3-link", label: "Book Ch3", match: () => false },
   { href: "https://github.com/Prabhpreetsingh1472/webdev-client", id: "wd-github", label: "GitHub", match: () => false },
+  { href: "https://github.com/Prabhpreetsingh1472/webdev-server", id: "wd-github-server", label: "Node GitHub", match: () => false },
 ] as const;
 
 const activeStyle = {

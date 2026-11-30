@@ -8,7 +8,6 @@ export default function ReactContextTodoList() {
   const [editingId, setEditingId] = useState<string | null>(null);
 
   const save = () => {
-    if (title.trim() === "") return;
     if (editingId) {
       updateTodo({ id: editingId, title });
       setEditingId(null);

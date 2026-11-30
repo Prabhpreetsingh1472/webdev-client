@@ -1,16 +1,18 @@
 import Link from "next/link";
 import Image from "next/image";
-import { useCoursesStore, type Course } from "../store/coursesStore";
+import { type Course } from "../store/coursesStore";
 import { isEnrolled, useEnrollmentsStore } from "../store/enrollmentsStore";
 import { useAccountContext } from "../account/AccountContext";
+import * as client from "../courses/client";
 export default function CourseCard({
   course,
   onEdit,
+  onDelete,
 }: {
   course: Course;
   onEdit: () => void;
+  onDelete: () => void;
 }) {
-  const deleteCourse = useCoursesStore((state) => state.deleteCourse);
   const { currentUser } = useAccountContext();
   const enrollments = useEnrollmentsStore((state) => state.enrollments);
   const enroll = useEnrollmentsStore((state) => state.enroll);
@@ -60,7 +62,7 @@ export default function CourseCard({
             className="ms-2 inline-flex items-center justify-center rounded bg-red-600 px-3 py-1.5 text-sm font-medium text-white"
             onClick={(event) => {
               event.preventDefault();
-              deleteCourse(course._id);
+              onDelete();
             }}
           >
             Delete
@@ -74,10 +76,15 @@ export default function CourseCard({
                   ? "mt-2 block rounded bg-red-600 px-3 py-1.5 text-sm font-medium text-white"
                   : "mt-2 block rounded bg-green-600 px-3 py-1.5 text-sm font-medium text-white"
               }
-              onClick={(event) => {
+              onClick={async (event) => {
                 event.preventDefault();
-                if (enrolled) unenroll(currentUser._id, course._id);
-                else enroll(currentUser._id, course._id);
+                if (enrolled) {
+                  await client.unenrollFromCourse(currentUser._id, course._id);
+                  unenroll(currentUser._id, course._id);
+                } else {
+                  await client.enrollIntoCourse(currentUser._id, course._id);
+                  enroll(currentUser._id, course._id);
+                }
               }}
             >
               {enrolled ? "Unenroll" : "Enroll"}

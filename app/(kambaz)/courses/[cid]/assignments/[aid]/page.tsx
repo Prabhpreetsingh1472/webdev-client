@@ -1,11 +1,12 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import {
   emptyAssignment,
   useAssignmentsStore,
   type Assignment,
 } from "../../../../store/assignmentsStore";
+import * as client from "../../../client";
 
 export default function AssignmentEditor() {
   const { cid, aid } = useParams<{ cid: string; aid: string }>();
@@ -16,17 +17,34 @@ export default function AssignmentEditor() {
   );
   const addAssignment = useAssignmentsStore((state) => state.addAssignment);
   const updateAssignment = useAssignmentsStore((state) => state.updateAssignment);
+  const setAssignments = useAssignmentsStore((state) => state.setAssignments);
 
   // Local draft: edits only reach the store when Save is clicked.
   const [assignment, setAssignment] = useState<Assignment | undefined>(
     isNew ? { ...emptyAssignment, _id: "new", course: cid } : existing,
   );
 
+  // Opened directly or refreshed: the store is empty, so load from the server.
+  useEffect(() => {
+    if (isNew || assignment) return;
+    const load = async () => {
+      const assignments: Assignment[] = await client.findAssignmentsForCourse(cid);
+      setAssignments(assignments);
+      setAssignment(assignments.find((a) => a._id === aid));
+    };
+    load();
+  }, [isNew, assignment, cid, aid, setAssignments]);
+
   const backToList = () => router.push(`/courses/${cid}/assignments`);
-  const save = () => {
+  const save = async () => {
     if (!assignment) return;
-    if (isNew) addAssignment(assignment);
-    else updateAssignment(assignment);
+    if (isNew) {
+      const created = await client.createAssignmentForCourse(cid, assignment);
+      addAssignment(created);
+    } else {
+      const saved = await client.updateAssignment(assignment);
+      updateAssignment(saved);
+    }
     backToList();
   };
 

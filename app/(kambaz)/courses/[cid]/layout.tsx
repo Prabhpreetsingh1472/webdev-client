@@ -4,9 +4,10 @@ import { useParams, useRouter } from "next/navigation";
 import { FaAlignJustify } from "react-icons/fa6";
 import CourseNavigation from "./Navigation";
 import Breadcrumb from "./Breadcrumb";
-import { useCoursesStore } from "../../store/coursesStore";
+import { type Course } from "../../store/coursesStore";
 import { isEnrolled, useEnrollmentsStore } from "../../store/enrollmentsStore";
 import { useAccountContext } from "../../account/AccountContext";
+import * as client from "../client";
 export default function CoursesLayout({
   children,
 }: Readonly<{
@@ -14,17 +15,29 @@ export default function CoursesLayout({
 }>) {
   const { cid } = useParams();
   const courseId = typeof cid === "string" ? cid : "";
-  const courses = useCoursesStore((state) => state.courses);
+  const [courses, setCourses] = useState<Course[]>([]);
   const course = courses.find((c) => c._id === courseId);
   const [showCourseNav, setShowCourseNav] = useState(true);
   const router = useRouter();
   const { currentUser } = useAccountContext();
   const enrollments = useEnrollmentsStore((state) => state.enrollments);
+  const setEnrollments = useEnrollmentsStore((state) => state.setEnrollments);
+  const [loaded, setLoaded] = useState(false);
+  useEffect(() => {
+    const load = async () => {
+      setCourses(await client.fetchAllCourses());
+      if (currentUser) setEnrollments(await client.findMyEnrollments());
+      setLoaded(true);
+    };
+    load();
+  }, [currentUser, setEnrollments]);
   // A signed-in user may only open courses they're enrolled in (§4.10.7).
   // Signed-out visitors can still open courses: the autograder checks course
   // screens without signing in, matching the Dashboard's signed-out behavior.
   const blocked =
-    !!currentUser && !isEnrolled(enrollments, currentUser._id, courseId);
+    loaded &&
+    !!currentUser &&
+    !isEnrolled(enrollments, currentUser._id, courseId);
   useEffect(() => {
     if (blocked) router.replace("/dashboard");
   }, [blocked, router]);

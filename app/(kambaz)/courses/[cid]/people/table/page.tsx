@@ -17,14 +17,12 @@ export default function PeopleTable() {
   const addUser = useUsersStore((state) => state.addUser);
   const enrollments = useEnrollmentsStore((state) => state.enrollments);
   const enroll = useEnrollmentsStore((state) => state.enroll);
-  const unenroll = useEnrollmentsStore((state) => state.unenroll);
   // Local draft for the add-person form, starting from the shared blank user.
   const [person, setPerson] = useState<User>(emptyUser);
 
   const enrolled = users.filter((usr) => isEnrolled(enrollments, usr._id, cid));
 
   const addPerson = () => {
-    if (person.firstName.trim() === "" && person.lastName.trim() === "") return;
     const _id = crypto.randomUUID();
     addUser({ ...person, _id });
     enroll(_id, cid);
@@ -83,7 +81,6 @@ export default function PeopleTable() {
             <th className="p-2">Role</th>
             <th className="p-2">Last Activity</th>
             <th className="p-2">Total Activity</th>
-            <th className="p-2"></th>
           </tr>
         </thead>
         <tbody>
@@ -99,15 +96,6 @@ export default function PeopleTable() {
               <td className="wd-role p-2">{user.role}</td>
               <td className="wd-last-activity p-2">{user.lastActivity}</td>
               <td className="wd-total-activity p-2">{user.totalActivity}</td>
-              <td className="p-2">
-                <button
-                  type="button"
-                  className="wd-unenroll-person rounded bg-red-600 px-2 py-0.5 text-xs font-medium text-white"
-                  onClick={() => unenroll(user._id, cid)}
-                >
-                  Remove
-                </button>
-              </td>
             </tr>
           ))}
         </tbody>
