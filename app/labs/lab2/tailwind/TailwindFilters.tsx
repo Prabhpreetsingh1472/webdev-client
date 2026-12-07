@@ -1,6 +1,6 @@
 export default function TailwindFilters() {
   // reactjs.jpg is used here so the lab runs out of the box.
-  const src = "/images/bron.jpg";
+  const src = "/images/Bron.jpg";
   return (
     <div>
       <h2 className="text-2xl font-bold">Blurs</h2>

@@ -11,8 +11,6 @@ export default function Assignments() {
   const { cid } = useParams();
   const router = useRouter();
   const { currentUser } = useAccountContext();
-  // Faculty can create/edit/delete; students only view. If nobody is signed
-  // in we allow editing, matching how the Dashboard behaves.
   const canEdit = !currentUser || currentUser.role === "FACULTY";
   const courseId = String(cid);
   const assignments = useAssignmentsStore((state) => state.assignments);

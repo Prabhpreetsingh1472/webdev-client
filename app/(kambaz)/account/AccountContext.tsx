@@ -2,7 +2,6 @@
 import { createContext, useContext, useState, type ReactNode } from "react";
 import usersJson from "../database/users.json";
 export type User = (typeof usersJson)[number];
-// Shared blank user: the People table's "add person" form starts from this.
 export const emptyUser: User = {
   _id: "",
   username: "",

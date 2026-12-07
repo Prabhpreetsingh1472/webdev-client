@@ -11,7 +11,7 @@ const emptyCourse: Course = {
   department: "D123",
   credits: 4,
   description: "New Description",
-  image: "/images/reactjs.jpg",
+  image: "/images/redbox.jpg",
   term: "",
 };
 type CoursesStore = {

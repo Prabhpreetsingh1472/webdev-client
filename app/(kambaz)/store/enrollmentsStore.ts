@@ -29,7 +29,6 @@ export const useEnrollmentsStore = create<EnrollmentsStore>((set) => ({
   setEnrollments: (enrollments) => set({ enrollments }),
 }));
 
-// Small helper so every screen checks enrollment the same way.
 export function isEnrolled(
   enrollments: Enrollment[],
   userId: string,

@@ -3,7 +3,6 @@ import { useTodosContext } from "./todosContext";
 
 export default function ReactContextTodoList() {
   const { todos, addTodo, updateTodo, deleteTodo } = useTodosContext();
-  // Local draft: only this form cares about it until Add/Update is clicked.
   const [title, setTitle] = useState("Learn Zustand");
   const [editingId, setEditingId] = useState<string | null>(null);
 

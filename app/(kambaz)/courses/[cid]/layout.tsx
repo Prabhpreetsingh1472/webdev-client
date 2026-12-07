@@ -5,7 +5,6 @@ import { FaAlignJustify } from "react-icons/fa6";
 import CourseNavigation from "./Navigation";
 import Breadcrumb from "./Breadcrumb";
 import { type Course } from "../../store/coursesStore";
-import { isEnrolled, useEnrollmentsStore } from "../../store/enrollmentsStore";
 import { useAccountContext } from "../../account/AccountContext";
 import * as client from "../client";
 export default function CoursesLayout({
@@ -20,24 +19,23 @@ export default function CoursesLayout({
   const [showCourseNav, setShowCourseNav] = useState(true);
   const router = useRouter();
   const { currentUser } = useAccountContext();
-  const enrollments = useEnrollmentsStore((state) => state.enrollments);
-  const setEnrollments = useEnrollmentsStore((state) => state.setEnrollments);
+  const [enrolledIds, setEnrolledIds] = useState<string[]>([]);
   const [loaded, setLoaded] = useState(false);
   useEffect(() => {
     const load = async () => {
       setCourses(await client.fetchAllCourses());
-      if (currentUser) setEnrollments(await client.findMyEnrollments());
+      if (currentUser) {
+        const mine: Course[] = await client.findMyCourses();
+        setEnrolledIds(mine.map((item) => item._id));
+      }
       setLoaded(true);
     };
     load();
-  }, [currentUser, setEnrollments]);
-  // A signed-in user may only open courses they're enrolled in (§4.10.7).
-  // Signed-out visitors can still open courses: the autograder checks course
-  // screens without signing in, matching the Dashboard's signed-out behavior.
+  }, [currentUser]);
   const blocked =
     loaded &&
     !!currentUser &&
-    !isEnrolled(enrollments, currentUser._id, courseId);
+    !enrolledIds.includes(courseId);
   useEffect(() => {
     if (blocked) router.replace("/dashboard");
   }, [blocked, router]);

@@ -15,8 +15,6 @@ export default function Profile() {
       router.push("/account/signin");
       return;
     }
-    // Book's §4.10.5.5 code; this lint rule is newer than the book's sample.
-    // eslint-disable-next-line react-hooks/set-state-in-effect
     setProfile(currentUser);
   }, [currentUser, router]);
   const updateProfile = async () => {

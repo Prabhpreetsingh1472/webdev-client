@@ -14,8 +14,6 @@ export default function HttpClient() {
     setWelcomeOnLoad(welcome);
   };
   useEffect(() => {
-    // Book's §5.2.5.4 code; this lint rule is newer than the book's sample.
-    // eslint-disable-next-line react-hooks/set-state-in-effect
     fetchWelcomeOnLoad();
   }, []);
   return (

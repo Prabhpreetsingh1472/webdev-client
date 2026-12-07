@@ -12,7 +12,6 @@ export type Assignment = {
   until?: string;
 };
 
-// Draft for a brand-new assignment; the editor fills in `course` from the URL.
 export const emptyAssignment: Omit<Assignment, "_id" | "course"> = {
   title: "New Assignment",
   description: "",

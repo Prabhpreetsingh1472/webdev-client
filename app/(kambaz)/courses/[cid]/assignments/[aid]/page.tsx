@@ -19,12 +19,10 @@ export default function AssignmentEditor() {
   const updateAssignment = useAssignmentsStore((state) => state.updateAssignment);
   const setAssignments = useAssignmentsStore((state) => state.setAssignments);
 
-  // Local draft: edits only reach the store when Save is clicked.
   const [assignment, setAssignment] = useState<Assignment | undefined>(
     isNew ? { ...emptyAssignment, _id: "new", course: cid } : existing,
   );
 
-  // Opened directly or refreshed: the store is empty, so load from the server.
   useEffect(() => {
     if (isNew || assignment) return;
     const load = async () => {
@@ -42,8 +40,8 @@ export default function AssignmentEditor() {
       const created = await client.createAssignmentForCourse(cid, assignment);
       addAssignment(created);
     } else {
-      const saved = await client.updateAssignment(assignment);
-      updateAssignment(saved);
+      await client.updateAssignment(assignment);
+      updateAssignment(assignment);
     }
     backToList();
   };

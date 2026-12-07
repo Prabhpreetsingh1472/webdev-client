@@ -20,8 +20,6 @@ export default function WorkingWithRemoteObjectsAsynchronously() {
     setAssignment(await client.updateTitle(assignment.title ?? ""));
   };
   useEffect(() => {
-    // Book's §5.2.5.5 code; this lint rule is newer than the book's sample.
-    // eslint-disable-next-line react-hooks/set-state-in-effect
     fetchAssignment();
   }, []);
   return (

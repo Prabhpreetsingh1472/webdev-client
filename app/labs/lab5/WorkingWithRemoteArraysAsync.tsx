@@ -49,8 +49,6 @@ export default function WorkingWithRemoteArraysAsynchronously() {
     }
   };
   useEffect(() => {
-    // Book's §5.2.5.6 code; this lint rule is newer than the book's sample.
-    // eslint-disable-next-line react-hooks/set-state-in-effect
     fetchTodos();
   }, []);
   return (
