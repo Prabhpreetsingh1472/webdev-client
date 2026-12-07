@@ -10,12 +10,13 @@ const LINKS = [
   { href: "/labs/lab3", id: "wd-lab3-link", label: "Lab 3", match: (p: string) => p.includes("/lab3") },
   { href: "/labs/lab4", id: "wd-lab4-link", label: "Lab 4", match: (p: string) => p.includes("/lab4") },
   { href: "/labs/lab5", id: "wd-lab5-link", label: "Lab 5", match: (p: string) => p.includes("/lab5") },
+  { href: "/labs/lab6", id: "wd-lab6-link", label: "Lab 6", match: (p: string) => p.includes("/lab6") },
   { href: "https://kambaz.dev/book/ch1", id: "wd-toc-book-link", label: "Chapter 1", match: () => false },
   { href: "/", id: "wd-kambaz-link", label: "Kambaz", match: () => false },
   { href: "https://kambaz.dev/book/ch3", id: "wd-book-ch3-link", label: "Book Ch3", match: () => false },
   { href: "https://github.com/Prabhpreetsingh1472/webdev-client", id: "wd-github", label: "GitHub", match: () => false },
   { href: "https://github.com/Prabhpreetsingh1472/webdev-server", id: "wd-github-server", label: "Node GitHub", match: () => false },
-  { href: "https://webdev-server-suo0.onrender.com", id: "wd-render-server", label: "Render Server", match: () => false },
+  { href: "https://webdev-server-6-4lv1.onrender.com", id: "wd-render-server", label: "Render Server", match: () => false },
 ] as const;
 
 const activeStyle = {
