@@ -1,6 +1,7 @@
 "use client";
 import { useEffect } from "react";
 import { useParams } from "next/navigation";
+import { useAccountContext } from "../../../account/AccountContext";
 import Module from "./Module";
 import ModulesControls from "./ModulesControls";
 import {
@@ -10,6 +11,8 @@ import {
 import * as client from "../../client";
 
 export default function Modules() {
+  const { currentUser } = useAccountContext();
+  const canEdit = currentUser?.role === "FACULTY";
   const { cid } = useParams();
   const courseId = String(cid);
   const modules = useModulesStore((state) => state.modules);
@@ -39,12 +42,13 @@ export default function Modules() {
   };
   return (
     <div>
-      <ModulesControls onAddModule={onAddModule} />
+      {canEdit && <ModulesControls onAddModule={onAddModule} />}
       <ul id="wd-modules" className="m-0 list-none p-0">
         {modules.map((module) => (
           <Module
             key={module._id}
             module={module}
+            canEdit={canEdit}
             onRemoveModule={onRemoveModule}
             onUpdateModule={onUpdateModule}
           />

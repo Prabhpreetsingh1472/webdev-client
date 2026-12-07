@@ -11,7 +11,7 @@ export default function Assignments() {
   const { cid } = useParams();
   const router = useRouter();
   const { currentUser } = useAccountContext();
-  const canEdit = !currentUser || currentUser.role === "FACULTY";
+  const canEdit = currentUser?.role === "FACULTY";
   const courseId = String(cid);
   const assignments = useAssignmentsStore((state) => state.assignments);
   const setAssignments = useAssignmentsStore((state) => state.setAssignments);

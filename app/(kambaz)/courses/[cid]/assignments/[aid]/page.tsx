@@ -6,11 +6,14 @@ import {
   useAssignmentsStore,
   type Assignment,
 } from "../../../../store/assignmentsStore";
+import { useAccountContext } from "../../../../account/AccountContext";
 import * as client from "../../../client";
 
 export default function AssignmentEditor() {
   const { cid, aid } = useParams<{ cid: string; aid: string }>();
   const router = useRouter();
+  const { currentUser } = useAccountContext();
+  const canEdit = currentUser?.role === "FACULTY";
   const isNew = aid === "new";
   const existing = useAssignmentsStore((state) =>
     state.assignments.find((a) => a._id === aid && a.course === cid),
@@ -35,7 +38,7 @@ export default function AssignmentEditor() {
 
   const backToList = () => router.push(`/courses/${cid}/assignments`);
   const save = async () => {
-    if (!assignment) return;
+    if (!assignment || !canEdit) return;
     if (isNew) {
       const created = await client.createAssignmentForCourse(cid, assignment);
       addAssignment(created);
@@ -46,12 +49,14 @@ export default function AssignmentEditor() {
     backToList();
   };
 
+  if (isNew && !canEdit) return <p>Only faculty can add assignments.</p>;
+
   if (!assignment) {
     return <p id="wd-assignments-editor">Assignment not found in this course.</p>;
   }
 
   return (
-    <div id="wd-assignments-editor" className="max-w-xl">
+    <fieldset id="wd-assignments-editor" className="max-w-xl" disabled={!canEdit}>
       <label htmlFor="wd-name" className="block font-medium">
         Assignment Name
       </label>
@@ -220,6 +225,6 @@ export default function AssignmentEditor() {
           Save
         </button>
       </div>
-    </div>
+    </fieldset>
   );
 }
